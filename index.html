@@ -10,7 +10,6 @@
       --bg-2: #172d4d;
       --gold: #ffd166;
       --red: #ff4d6d;
-      --pink: #ff85a1;
       --cream: #fff8f0;
     }
 
@@ -45,39 +44,38 @@
       top: -12px;
       border-radius: 50%;
       background: #ffffff;
+      will-change: transform;
       animation: fall linear infinite;
     }
 
     @keyframes fall {
-      0% { transform: translateY(-12px) translateX(0); }
-      100% { transform: translateY(106vh) translateX(30px); }
+      0% { transform: translate3d(0, -12px, 0); }
+      100% { transform: translate3d(28px, 106vh, 0); }
     }
 
     .card {
       position: relative;
       z-index: 2;
       width: min(560px, 100%);
-      background: rgba(10, 21, 38, 0.78);
-      backdrop-filter: blur(12px);
+      background: rgba(10, 21, 38, 0.88);
       border: 1px solid rgba(255, 225, 235, 0.22);
       border-radius: 28px;
       padding: 28px 22px 26px;
       text-align: center;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58), 0 0 36px rgba(255, 107, 139, 0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.52);
     }
 
     .screen { display: none; }
-    .screen.active { display: block; animation: fadeIn 0.45s ease; }
+    .screen.active { display: block; animation: fadeIn 0.35s ease; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     h1 {
       font-size: clamp(1.55rem, 4vw, 2rem);
       color: var(--gold);
-      text-shadow: 0 0 18px rgba(255, 209, 102, 0.45);
       margin-bottom: 8px;
     }
 
@@ -105,10 +103,7 @@
       outline: none;
     }
 
-    input[type="password"]:focus {
-      border-color: var(--pink);
-      box-shadow: 0 0 0 3px rgba(255, 133, 161, 0.22);
-    }
+    input[type="password"]:focus { border-color: #ff85a1; }
 
     button {
       padding: 13px 20px;
@@ -119,11 +114,9 @@
       font-weight: 700;
       font-size: 0.98rem;
       cursor: pointer;
-      transition: transform 0.16s ease, filter 0.16s ease;
-      box-shadow: 0 8px 22px rgba(255, 77, 109, 0.35);
     }
 
-    button:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    button:hover { filter: brightness(1.08); }
 
     .error {
       margin-top: 12px;
@@ -132,7 +125,6 @@
       font-size: 0.92rem;
     }
 
-    /* Hộp quà */
     .gift-wrap {
       margin: 22px auto 10px;
       width: 180px;
@@ -149,7 +141,6 @@
       height: 104px;
       background: linear-gradient(180deg, #ff4d6d, #c9184a);
       border-radius: 12px;
-      box-shadow: 0 16px 34px rgba(255, 77, 109, 0.45);
       animation: wiggle 2s ease-in-out infinite;
     }
 
@@ -172,7 +163,7 @@
       height: 32px;
       background: linear-gradient(180deg, #ff758f, #e63946);
       border-radius: 10px;
-      transition: transform 0.5s ease, opacity 0.5s ease;
+      transition: transform 0.45s ease, opacity 0.45s ease;
     }
 
     .gift-lid::before {
@@ -187,7 +178,7 @@
     }
 
     .gift-wrap.opening .gift-lid {
-      transform: translateY(-42px) rotate(-20deg);
+      transform: translateY(-40px) rotate(-18deg);
       opacity: 0;
     }
 
@@ -199,28 +190,26 @@
       48% { transform: rotate(0deg); }
     }
 
-    /* Cây thông lớn + rực rỡ */
     .tree-svg {
       width: min(390px, 90vw);
       height: auto;
       margin: 2px auto 14px;
       display: block;
-      filter: drop-shadow(0 0 24px rgba(255, 209, 102, 0.28)) drop-shadow(0 14px 26px rgba(0, 0, 0, 0.45));
     }
 
     .star-glow {
-      animation: starPulse 1.3s ease-in-out infinite alternate;
+      animation: starPulse 1.4s ease-in-out infinite alternate;
       transform-box: fill-box;
       transform-origin: center;
     }
 
     @keyframes starPulse {
-      from { transform: scale(0.92); opacity: 0.85; }
-      to { transform: scale(1.16); opacity: 1; }
+      from { transform: scale(0.94); opacity: 0.85; }
+      to { transform: scale(1.12); opacity: 1; }
     }
 
     .heart-bulb {
-      animation: heartGlow 1.15s ease-in-out infinite alternate;
+      animation: heartGlow 1.2s ease-in-out infinite alternate;
       transform-box: fill-box;
       transform-origin: center;
     }
@@ -230,8 +219,8 @@
     .heart-bulb:nth-child(4n) { animation-delay: 0.85s; }
 
     @keyframes heartGlow {
-      from { transform: scale(0.86); opacity: 0.55; }
-      to { transform: scale(1.22); opacity: 1; }
+      from { transform: scale(0.88); opacity: 0.6; }
+      to { transform: scale(1.18); opacity: 1; }
     }
 
     .sock-item {
@@ -248,7 +237,7 @@
     }
 
     .wish-box {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 133, 161, 0.08));
+      background: rgba(255, 255, 255, 0.09);
       border: 1px solid rgba(255, 214, 224, 0.24);
       border-radius: 18px;
       padding: 18px;
@@ -257,7 +246,6 @@
       text-align: left;
       min-height: 165px;
       white-space: pre-line;
-      box-shadow: inset 0 0 24px rgba(255, 209, 102, 0.06);
     }
 
     .controls {
@@ -270,7 +258,6 @@
 
     .btn-ghost {
       background: rgba(255, 255, 255, 0.15);
-      box-shadow: none;
       font-size: 0.9rem;
       padding: 10px 15px;
     }
@@ -318,8 +305,8 @@
       <svg class="tree-svg" viewBox="0 0 360 390" aria-label="Cây thông Giáng sinh rực rỡ">
         <defs>
           <radialGradient id="treeGlow" cx="50%" cy="52%" r="55%">
-            <stop offset="0%" stop-color="#ffd166" stop-opacity="0.34" />
-            <stop offset="55%" stop-color="#ff4d6d" stop-opacity="0.14" />
+            <stop offset="0%" stop-color="#ffd166" stop-opacity="0.28" />
+            <stop offset="55%" stop-color="#ff4d6d" stop-opacity="0.12" />
             <stop offset="100%" stop-color="#060d1b" stop-opacity="0" />
           </radialGradient>
           <linearGradient id="foliage1" x1="0" y1="0" x2="0" y2="1">
@@ -334,39 +321,20 @@
             <stop offset="0%" stop-color="#1b8e56" />
             <stop offset="100%" stop-color="#0b422a" />
           </linearGradient>
-          <filter id="neonPink" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="3.4" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-          <filter id="neonGold" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="4.5" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
           <path
             id="heartBulbShape"
             d="M0,4.2 C-4.2,-1.6 -10.5,0.6 -10.5,5.8 C-10.5,10.2 -5.4,13.6 0,18.2 C5.4,13.6 10.5,10.2 10.5,5.8 C10.5,0.6 4.2,-1.6 0,4.2 Z"
           />
         </defs>
 
-        <!-- Hào quang phía sau cây -->
         <circle cx="180" cy="215" r="165" fill="url(#treeGlow)" />
-
-        <!-- Thân cây -->
         <rect x="155" y="324" width="50" height="48" rx="6" fill="#6f4518" />
 
-        <!-- 4 tầng lá thông to -->
         <polygon points="180,68 106,158 254,158" fill="url(#foliage1)" />
         <polygon points="180,114 78,216 282,216" fill="url(#foliage2)" />
         <polygon points="180,166 50,276 310,276" fill="url(#foliage2)" />
         <polygon points="180,222 26,332 334,332" fill="url(#foliage3)" />
 
-        <!-- Dây đèn vàng uốn quanh cây -->
         <path
           d="M138,136 Q180,162 224,138 M112,194 Q180,226 250,196 M84,256 Q180,294 278,258 M58,314 Q180,352 304,316"
           fill="none"
@@ -376,7 +344,6 @@
           opacity="0.88"
         />
 
-        <!-- Quả châu trang trí -->
         <circle cx="152" cy="144" r="7" fill="#ffd166" />
         <circle cx="208" cy="148" r="7" fill="#ff595e" />
         <circle cx="118" cy="204" r="8" fill="#4cc9f0" />
@@ -384,7 +351,6 @@
         <circle cx="88" cy="268" r="9" fill="#ff758f" />
         <circle cx="272" cy="266" r="9" fill="#90be6d" />
 
-        <!-- Vớ Giáng sinh treo trên cây -->
         <g class="socks">
           <g class="sock-item" transform="translate(122,162)">
             <rect x="-5" y="0" width="10" height="17" rx="2" fill="#e63946" />
@@ -408,8 +374,7 @@
           </g>
         </g>
 
-        <!-- Bóng đèn hình trái tim rực rỡ -->
-        <g class="heart-bulbs" filter="url(#neonPink)">
+        <g class="heart-bulbs">
           <use class="heart-bulb" href="#heartBulbShape" x="180" y="102" fill="#ff4d6d" />
           <use class="heart-bulb" href="#heartBulbShape" x="144" y="168" fill="#ff85a1" />
           <use class="heart-bulb" href="#heartBulbShape" x="216" y="172" fill="#ffd166" />
@@ -423,10 +388,8 @@
           <use class="heart-bulb" href="#heartBulbShape" x="288" y="302" fill="#ff5c8a" />
         </g>
 
-        <!-- Ngôi sao đỉnh cây -->
         <polygon
           class="star-glow"
-          filter="url(#neonGold)"
           points="180,10 193,38 223,41 200,61 207,91 180,75 153,91 160,61 137,41 167,38"
           fill="#ffd166"
         />
@@ -435,7 +398,7 @@
       <div class="wish-box" id="wishBox"></div>
       <div class="controls">
         <button class="btn-ghost" id="fireworkBtn" type="button">Bắn pháo hoa</button>
-        <button class="btn-ghost" id="musicBtn" type="button">Tắt nhạc</button>
+        <button class="btn-ghost" id="musicBtn" type="button">Bật nhạc</button>
         <button class="btn-ghost" id="replayBtn" type="button">Xem lại lời chúc</button>
       </div>
     </section>
@@ -468,102 +431,136 @@
     const musicBtn = document.getElementById("musicBtn");
     const replayBtn = document.getElementById("replayBtn");
 
-    // Tuyết rơi
+    // Tuyết rơi nhẹ
     const snowLayer = document.getElementById("snowLayer");
-    for (let i = 0; i < 48; i++) {
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 32; i++) {
       const flake = document.createElement("span");
       flake.className = "flake";
-      const size = 2.8 + Math.random() * 4.5;
+      const size = 2.6 + Math.random() * 4;
       flake.style.width = size + "px";
       flake.style.height = size + "px";
       flake.style.left = Math.random() * 100 + "%";
-      flake.style.opacity = (0.4 + Math.random() * 0.55).toFixed(2);
-      flake.style.animationDuration = (6 + Math.random() * 8).toFixed(1) + "s";
+      flake.style.opacity = (0.4 + Math.random() * 0.5).toFixed(2);
+      flake.style.animationDuration = (7 + Math.random() * 7).toFixed(1) + "s";
       flake.style.animationDelay = (-Math.random() * 10).toFixed(1) + "s";
-      snowLayer.appendChild(flake);
+      frag.appendChild(flake);
     }
+    snowLayer.appendChild(frag);
 
-    // Pháo hoa Canvas
+    // Pháo hoa Canvas tối ưu (có giới hạn hạt + khóa RAF)
     const canvas = document.getElementById("fireworksCanvas");
     const ctx = canvas.getContext("2d");
+    const MAX_PARTICLES = 360;
     let particles = [];
     let fireworksActive = false;
     let autoLaunchTimer = null;
+    let salvoTimers = [];
+    let rafId = null;
 
     function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
 
     const FIREWORK_COLORS = ["#ff4d6d", "#ffd166", "#ff85a1", "#4cc9f0", "#c77dff", "#fff3b0"];
 
-    function spawnBurst(x, y, count = 58) {
+    function spawnBurst(x, y, count = 42) {
       const color = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
       for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
-        const speed = 1.6 + Math.random() * 4.6;
+        if (particles.length >= MAX_PARTICLES) particles.shift();
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+        const speed = 1.6 + Math.random() * 4.2;
         particles.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           alpha: 1,
-          decay: 0.012 + Math.random() * 0.014,
-          size: 1.8 + Math.random() * 2.4,
-          color: Math.random() < 0.25 ? "#ffffff" : color
+          decay: 0.015 + Math.random() * 0.014,
+          size: 2 + Math.random() * 2.2,
+          color: Math.random() < 0.22 ? "#ffffff" : color
         });
       }
     }
 
     function launchSalvo(bursts = 3) {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
       for (let b = 0; b < bursts; b++) {
-        setTimeout(() => {
-          const x = canvas.width * (0.14 + Math.random() * 0.72);
-          const y = canvas.height * (0.14 + Math.random() * 0.36);
-          spawnBurst(x, y, 64);
-        }, b * 260);
+        const t = setTimeout(() => {
+          spawnBurst(w * (0.16 + Math.random() * 0.68), h * (0.14 + Math.random() * 0.34), 42);
+        }, b * 280);
+        salvoTimers.push(t);
       }
+      ensureRaf();
     }
 
     function renderFireworks() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const next = [];
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.055;
-        p.vx *= 0.985;
-        p.alpha -= p.decay;
-        if (p.alpha > 0.02) {
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.fillStyle = p.color;
-          ctx.shadowColor = p.color;
-          ctx.shadowBlur = 10;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-          next.push(p);
+      rafId = null;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      if (particles.length > 0) {
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        let writeIdx = 0;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.055;
+          p.vx *= 0.985;
+          p.alpha -= p.decay;
+          if (p.alpha > 0.02) {
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+            particles[writeIdx++] = p;
+          }
         }
+        particles.length = writeIdx;
+        ctx.restore();
       }
-      particles = next;
+
       if (fireworksActive || particles.length > 0) {
-        requestAnimationFrame(renderFireworks);
+        ensureRaf();
       }
+    }
+
+    function ensureRaf() {
+      if (rafId === null) rafId = requestAnimationFrame(renderFireworks);
     }
 
     function startFireworksLoop() {
       fireworksActive = true;
-      launchSalvo(4);
+      salvoTimers.forEach(clearTimeout);
+      salvoTimers = [];
       clearInterval(autoLaunchTimer);
+      launchSalvo(3);
       autoLaunchTimer = setInterval(() => {
-        if (fireworksActive) launchSalvo(2);
-      }, 2400);
-      requestAnimationFrame(renderFireworks);
+        if (!document.hidden && fireworksActive) launchSalvo(2);
+      }, 2800);
     }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stopMusic(true);
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      } else if (fireworksActive) {
+        ensureRaf();
+      }
+    });
 
     // Nhạc Web Audio API
     let audioCtx = null;
@@ -601,7 +598,7 @@
 
           const now = audioCtx.currentTime;
           gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(0.075, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.07, now + 0.03);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
 
           osc.connect(gain);
@@ -623,10 +620,11 @@
     function stopMusic(updateLabel = true) {
       isPlaying = false;
       clearTimeout(musicTimer);
+      musicTimer = null;
       if (updateLabel) musicBtn.textContent = "Bật nhạc";
     }
 
-    // Hiệu ứng gõ chữ
+    // Gõ chữ lời chúc
     let typingTimer = null;
     function typeWish() {
       clearTimeout(typingTimer);
@@ -641,7 +639,6 @@
       step();
     }
 
-    // Mật khẩu
     authForm.addEventListener("submit", (e) => {
       e.preventDefault();
       if (passwordInput.value.trim() === PASSCODE) {
@@ -654,7 +651,6 @@
       }
     });
 
-    // Mở quà
     let openingLock = false;
     function openGift() {
       if (openingLock) return;
@@ -667,7 +663,7 @@
         startMusic();
         typeWish();
         openingLock = false;
-      }, 450);
+      }, 420);
     }
 
     giftBtn.addEventListener("click", openGift);
@@ -681,7 +677,6 @@
     fireworkBtn.addEventListener("click", () => {
       fireworksActive = true;
       launchSalvo(3);
-      requestAnimationFrame(renderFireworks);
     });
 
     musicBtn.addEventListener("click", () => (isPlaying ? stopMusic(true) : startMusic()));
