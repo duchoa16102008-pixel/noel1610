@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Merry Christmas - 182025</title>
+  <title>Giáng Sinh Cho Thu Thảo - 182025</title>
   <style>
     :root {
-      --bg-1: #060d1b;
-      --bg-2: #172d4d;
+      --bg-1: #050b18;
+      --bg-2: #142a4a;
       --gold: #ffd166;
-      --red: #ff4d6d;
+      --pink: #ff758f;
       --cream: #fff8f0;
     }
 
@@ -18,7 +18,7 @@
     body {
       min-height: 100vh;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 50% 8%, var(--bg-2), var(--bg-1) 74%);
+      background: radial-gradient(circle at 50% 6%, var(--bg-2), var(--bg-1) 74%);
       color: var(--cream);
       display: flex;
       align-items: center;
@@ -39,6 +39,60 @@
     #fireworksCanvas { z-index: 0; }
     #snowLayer { z-index: 1; overflow: hidden; }
 
+    /* Cảnh nền bầu trời + ông già Noel + làng tuyết (hiện rõ khi mở thư) */
+    .scenery {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    body.tree-mode .scenery { opacity: 1; }
+
+    .santa-track {
+      position: absolute;
+      top: 7%;
+      left: -260px;
+      width: 240px;
+      will-change: transform;
+      animation: santaFly 13s linear infinite;
+    }
+
+    @keyframes santaFly {
+      0% { transform: translate3d(-260px, 14px, 0) rotate(-2deg); }
+      50% { transform: translate3d(calc(50vw - 120px), -10px, 0) rotate(1deg); }
+      100% { transform: translate3d(calc(100vw + 280px), 18px, 0) rotate(-2deg); }
+    }
+
+    .shooting-star {
+      position: absolute;
+      top: 14%;
+      right: -120px;
+      width: 110px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff3b0);
+      transform: rotate(-22deg);
+      will-change: transform, opacity;
+      animation: shoot 6.5s ease-in-out infinite;
+    }
+
+    @keyframes shoot {
+      0%, 72% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-22deg); }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translate3d(-115vw, 42vh, 0) rotate(-22deg); }
+    }
+
+    .horizon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 115px;
+      width: 100%;
+    }
+
     .flake {
       position: absolute;
       top: -12px;
@@ -50,19 +104,19 @@
 
     @keyframes fall {
       0% { transform: translate3d(0, -12px, 0); }
-      100% { transform: translate3d(28px, 106vh, 0); }
+      100% { transform: translate3d(26px, 106vh, 0); }
     }
 
     .card {
       position: relative;
-      z-index: 2;
-      width: min(560px, 100%);
-      background: rgba(10, 21, 38, 0.88);
-      border: 1px solid rgba(255, 225, 235, 0.22);
+      z-index: 3;
+      width: min(600px, 100%);
+      background: rgba(9, 20, 36, 0.88);
+      border: 1px solid rgba(255, 214, 224, 0.24);
       border-radius: 28px;
       padding: 28px 22px 26px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.52);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.56);
     }
 
     .screen { display: none; }
@@ -73,8 +127,19 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 117, 143, 0.18);
+      border: 1px solid rgba(255, 182, 193, 0.35);
+      color: #ffc2d1;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+    }
+
     h1 {
-      font-size: clamp(1.55rem, 4vw, 2rem);
+      font-size: clamp(1.5rem, 4vw, 2rem);
       color: var(--gold);
       margin-bottom: 8px;
     }
@@ -103,7 +168,7 @@
       outline: none;
     }
 
-    input[type="password"]:focus { border-color: #ff85a1; }
+    input[type="password"]:focus { border-color: var(--pink); }
 
     button {
       padding: 13px 20px;
@@ -125,6 +190,7 @@
       font-size: 0.92rem;
     }
 
+    /* Hộp quà */
     .gift-wrap {
       margin: 22px auto 10px;
       width: 180px;
@@ -190,10 +256,11 @@
       48% { transform: rotate(0deg); }
     }
 
+    /* Cây thông */
     .tree-svg {
-      width: min(390px, 90vw);
+      width: min(390px, 88vw);
       height: auto;
-      margin: 2px auto 14px;
+      margin: 2px auto 12px;
       display: block;
     }
 
@@ -205,7 +272,7 @@
 
     @keyframes starPulse {
       from { transform: scale(0.94); opacity: 0.85; }
-      to { transform: scale(1.12); opacity: 1; }
+      to { transform: scale(1.13); opacity: 1; }
     }
 
     .heart-bulb {
@@ -219,7 +286,7 @@
     .heart-bulb:nth-child(4n) { animation-delay: 0.85s; }
 
     @keyframes heartGlow {
-      from { transform: scale(0.88); opacity: 0.6; }
+      from { transform: scale(0.88); opacity: 0.62; }
       to { transform: scale(1.18); opacity: 1; }
     }
 
@@ -236,16 +303,34 @@
       to { transform: rotate(4deg); }
     }
 
-    .wish-box {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 214, 224, 0.24);
-      border-radius: 18px;
-      padding: 18px;
-      line-height: 1.78;
-      font-size: 1rem;
+    /* Khung thư có viền ruy băng + chữ nổi bật */
+    .letter-frame {
+      position: relative;
+      background: linear-gradient(160deg, rgba(255, 248, 240, 0.11), rgba(255, 117, 143, 0.09));
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      border-radius: 20px;
+      padding: 18px 20px;
       text-align: left;
-      min-height: 165px;
+    }
+
+    .letter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(255, 248, 240, 0.22);
+    }
+
+    .wish-box {
+      line-height: 1.82;
+      font-size: 1rem;
+      min-height: 220px;
       white-space: pre-line;
+      color: var(--cream);
     }
 
     .controls {
@@ -279,10 +364,59 @@
   <canvas id="fireworksCanvas" class="fx-layer"></canvas>
   <div id="snowLayer" class="fx-layer"></div>
 
+  <!-- Bầu trời + Ông già Noel bay ngang + Làng tuyết -->
+  <div class="scenery" aria-hidden="true">
+    <div class="shooting-star"></div>
+
+    <div class="santa-track">
+      <svg viewBox="0 0 240 80" width="240" height="80">
+        <!-- Tuần lộc -->
+        <g fill="#c98a5b">
+          <ellipse cx="195" cy="48" rx="16" ry="9" />
+          <circle cx="212" cy="40" r="6" />
+          <circle cx="218" cy="40" r="2.6" fill="#ff4d6d" />
+          <line x1="184" y1="55" x2="180" y2="68" stroke="#c98a5b" stroke-width="2.5" />
+          <line x1="202" y1="55" x2="208" y2="68" stroke="#c98a5b" stroke-width="2.5" />
+          <path d="M210,35 L205,23 M214,35 L220,24" stroke="#ffe599" stroke-width="2" />
+        </g>
+        <!-- Dây cương -->
+        <line x1="126" y1="45" x2="208" y2="41" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="3 2" />
+        <!-- Xe trượt tuyết -->
+        <path d="M40,56 L124,56 Q136,56 140,44 L132,44 Q129,51 122,51 L46,51 Q38,51 35,42 L30,44 Q33,56 40,56 Z" fill="#ffd166" />
+        <rect x="46" y="34" width="76" height="18" rx="5" fill="#e63946" />
+        <!-- Túi quà -->
+        <circle cx="63" cy="33" r="12" fill="#c9184a" />
+        <rect x="57" y="25" width="12" height="4" fill="#ffd166" />
+        <!-- Ông già Noel -->
+        <circle cx="98" cy="27" r="7.5" fill="#ffd6ba" />
+        <circle cx="96" cy="29" r="6" fill="#fff" opacity="0.65" />
+        <path d="M90,23 Q98,11 112,21 L92,25 Z" fill="#e63946" />
+        <circle cx="113" cy="21" r="3" fill="#fff" />
+        <rect x="89" y="34" width="18" height="14" rx="4" fill="#e63946" />
+      </svg>
+    </div>
+
+    <svg class="horizon" viewBox="0 0 1200 140" preserveAspectRatio="none">
+      <path d="M0,92 Q240,58 520,88 T1200,76 L1200,140 L0,140 Z" fill="#173252" />
+      <path d="M0,108 Q360,82 760,106 T1200,98 L1200,140 L0,140 Z" fill="#e8f1f8" opacity="0.9" />
+      <!-- Những ngôi nhà nhỏ có đèn cửa sổ -->
+      <rect x="140" y="74" width="38" height="28" rx="3" fill="#233d5e" />
+      <polygon points="136,76 159,56 182,76" fill="#c9184a" />
+      <rect x="150" y="82" width="7" height="7" fill="#ffd166" />
+      <rect x="163" y="82" width="7" height="7" fill="#ffd166" />
+
+      <rect x="970" y="68" width="44" height="32" rx="3" fill="#233d5e" />
+      <polygon points="965,70 992,48 1019,70" fill="#1b7f4b" />
+      <rect x="980" y="78" width="8" height="8" fill="#ffd166" />
+      <rect x="996" y="78" width="8" height="8" fill="#ffd166" />
+    </svg>
+  </div>
+
   <main class="card">
     <section class="screen active" id="lockScreen">
+      <div class="tag">Dành riêng cho Thu Thảo</div>
       <h1>Mật khẩu 182025</h1>
-      <p class="sub">Nhập mật khẩu để mở món quà Giáng sinh dành riêng cho em.</p>
+      <p class="sub">Nhập mật khẩu để mở lá thư Giáng sinh ấm áp này nhé.</p>
       <form class="auth-form" id="authForm">
         <input type="password" id="passwordInput" placeholder="Nhập mật khẩu..." autocomplete="off" required />
         <button type="submit">Mở khóa</button>
@@ -291,8 +425,9 @@
     </section>
 
     <section class="screen" id="giftScreen">
+      <div class="tag">Gửi Thu Thảo</div>
       <h1>Hộp quà của chúng mình</h1>
-      <p class="sub">Bấm vào hộp quà để thắp sáng cây thông, pháo hoa và lời chúc.</p>
+      <p class="sub">Bấm vào hộp quà để đón ông già Noel, cây thông, pháo hoa và bức thư.</p>
       <div class="gift-wrap" id="giftBtn" role="button" tabindex="0" aria-label="Mở hộp quà">
         <div class="gift-box">
           <div class="gift-lid"></div>
@@ -301,13 +436,15 @@
     </section>
 
     <section class="screen" id="treeScreen">
-      <h1>Giáng sinh ấm áp bên nhau</h1>
+      <div class="tag">Merry Christmas • Thu Thảo</div>
+      <h1>Giáng sinh an lành bên em</h1>
+
       <svg class="tree-svg" viewBox="0 0 360 390" aria-label="Cây thông Giáng sinh rực rỡ">
         <defs>
           <radialGradient id="treeGlow" cx="50%" cy="52%" r="55%">
             <stop offset="0%" stop-color="#ffd166" stop-opacity="0.28" />
             <stop offset="55%" stop-color="#ff4d6d" stop-opacity="0.12" />
-            <stop offset="100%" stop-color="#060d1b" stop-opacity="0" />
+            <stop offset="100%" stop-color="#050b18" stop-opacity="0" />
           </radialGradient>
           <linearGradient id="foliage1" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#2ec476" />
@@ -395,11 +532,18 @@
         />
       </svg>
 
-      <div class="wish-box" id="wishBox"></div>
+      <div class="letter-frame">
+        <div class="letter-head">
+          <span>Gửi: Thu Thảo</span>
+          <span>Đêm Giáng sinh • 182025</span>
+        </div>
+        <div class="wish-box" id="wishBox"></div>
+      </div>
+
       <div class="controls">
         <button class="btn-ghost" id="fireworkBtn" type="button">Bắn pháo hoa</button>
         <button class="btn-ghost" id="musicBtn" type="button">Bật nhạc</button>
-        <button class="btn-ghost" id="replayBtn" type="button">Xem lại lời chúc</button>
+        <button class="btn-ghost" id="replayBtn" type="button">Đọc lại thư</button>
       </div>
     </section>
 
@@ -409,9 +553,11 @@
   <script>
     const PASSCODE = "182025";
     const WISH_TEXT =
-      "Giáng sinh này, anh chỉ muốn nói lời cảm ơn chân thành nhất tới em — người luôn ở cạnh anh ngay cả trong những lúc anh tồi tệ và mệt mỏi nhất.\n" +
-      "Anh biết em chẳng giỏi dỗ dành hay nói những lời hoa mỹ, nhưng chỉ cần em ngồi đó, không rời đi khi anh buồn, thế là đủ sưởi ấm cả thế giới của anh rồi.\n" +
-      "Mong rằng mùa đông này và thật nhiều mùa Giáng sinh sau nữa, chúng mình vẫn nắm tay nhau đi qua mọi nắng mưa, mãi bên nhau.";
+      "Thu Thảo à,\n" +
+      "Giáng sinh năm nay, anh chỉ muốn dành thật nhiều sự biết ơn cho em — người đã chọn ở lại bên anh ngay cả vào những ngày anh tồi tệ, rối bời và chẳng còn chút nào đáng mến.\n" +
+      "Anh biết em không phải kiểu người giỏi dỗ dành hay nói những lời ngọt ngào cho qua chuyện, nhưng chính sự im lặng ở cạnh, không quay lưng khi anh buồn của em lại là điều giữ anh đứng vững nhiều nhất.\n" +
+      "Ngoài kia có thể lạnh, có thể nhiều thử thách, nhưng chỉ cần biết sau lưng vẫn có Thu Thảo, anh thấy mọi thứ đều nhẹ đi rất nhiều.\n" +
+      "Chúc em một mùa Giáng sinh thật bình yên, ngủ ngon và luôn được yêu thương đúng như cách em đã âm thầm thương anh. Mong rằng chúng mình sẽ đi cùng nhau thật xa, qua bao mùa đông nữa vẫn mãi bên nhau.";
 
     const debugErr = document.getElementById("debugErr");
     window.addEventListener("error", (ev) => {
@@ -431,7 +577,7 @@
     const musicBtn = document.getElementById("musicBtn");
     const replayBtn = document.getElementById("replayBtn");
 
-    // Tuyết rơi nhẹ
+    // Tuyết rơi
     const snowLayer = document.getElementById("snowLayer");
     const frag = document.createDocumentFragment();
     for (let i = 0; i < 32; i++) {
@@ -448,10 +594,10 @@
     }
     snowLayer.appendChild(frag);
 
-    // Pháo hoa Canvas tối ưu (có giới hạn hạt + khóa RAF)
+    // Pháo hoa Canvas tối ưu
     const canvas = document.getElementById("fireworksCanvas");
     const ctx = canvas.getContext("2d");
-    const MAX_PARTICLES = 360;
+    const MAX_PARTICLES = 340;
     let particles = [];
     let fireworksActive = false;
     let autoLaunchTimer = null;
@@ -469,7 +615,7 @@
 
     const FIREWORK_COLORS = ["#ff4d6d", "#ffd166", "#ff85a1", "#4cc9f0", "#c77dff", "#fff3b0"];
 
-    function spawnBurst(x, y, count = 42) {
+    function spawnBurst(x, y, count = 40) {
       const color = FIREWORK_COLORS[Math.floor(Math.random() * FIREWORK_COLORS.length)];
       for (let i = 0; i < count; i++) {
         if (particles.length >= MAX_PARTICLES) particles.shift();
@@ -493,7 +639,7 @@
       const h = window.innerHeight;
       for (let b = 0; b < bursts; b++) {
         const t = setTimeout(() => {
-          spawnBurst(w * (0.16 + Math.random() * 0.68), h * (0.14 + Math.random() * 0.34), 42);
+          spawnBurst(w * (0.16 + Math.random() * 0.68), h * (0.14 + Math.random() * 0.34), 40);
         }, b * 280);
         salvoTimers.push(t);
       }
@@ -530,9 +676,7 @@
         ctx.restore();
       }
 
-      if (fireworksActive || particles.length > 0) {
-        ensureRaf();
-      }
+      if (fireworksActive || particles.length > 0) ensureRaf();
     }
 
     function ensureRaf() {
@@ -624,7 +768,6 @@
       if (updateLabel) musicBtn.textContent = "Bật nhạc";
     }
 
-    // Gõ chữ lời chúc
     let typingTimer = null;
     function typeWish() {
       clearTimeout(typingTimer);
@@ -633,7 +776,7 @@
       const step = () => {
         if (i < WISH_TEXT.length) {
           wishBox.textContent += WISH_TEXT[i++];
-          typingTimer = setTimeout(step, 26);
+          typingTimer = setTimeout(step, 24);
         }
       };
       step();
@@ -659,6 +802,7 @@
       setTimeout(() => {
         giftScreen.classList.remove("active");
         treeScreen.classList.add("active");
+        document.body.classList.add("tree-mode");
         startFireworksLoop();
         startMusic();
         typeWish();
@@ -682,5 +826,7 @@
     musicBtn.addEventListener("click", () => (isPlaying ? stopMusic(true) : startMusic()));
     replayBtn.addEventListener("click", typeWish);
   </script>
+</body>
+</html>
 </body>
 </html>
