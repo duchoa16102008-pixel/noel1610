@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giáng Sinh Cho Thu Thảo - 182025</title>
+  <title>Giáng Sinh Cho Thu Thảo</title>
   <style>
     :root {
       --bg-1: #050b18;
@@ -39,7 +39,6 @@
     #fireworksCanvas { z-index: 0; }
     #snowLayer { z-index: 1; overflow: hidden; }
 
-    /* Cảnh nền bầu trời + ông già Noel + làng tuyết (hiện rõ khi mở thư) */
     .scenery {
       position: fixed;
       inset: 0;
@@ -145,9 +144,10 @@
     }
 
     p.sub {
-      font-size: 0.96rem;
-      color: rgba(255, 248, 240, 0.88);
+      font-size: 0.98rem;
+      color: rgba(255, 248, 240, 0.9);
       margin-bottom: 20px;
+      line-height: 1.5;
     }
 
     .auth-form {
@@ -190,7 +190,6 @@
       font-size: 0.92rem;
     }
 
-    /* Hộp quà */
     .gift-wrap {
       margin: 22px auto 10px;
       width: 180px;
@@ -256,7 +255,6 @@
       48% { transform: rotate(0deg); }
     }
 
-    /* Cây thông */
     .tree-svg {
       width: min(390px, 88vw);
       height: auto;
@@ -303,7 +301,6 @@
       to { transform: rotate(4deg); }
     }
 
-    /* Khung thư có viền ruy băng + chữ nổi bật */
     .letter-frame {
       position: relative;
       background: linear-gradient(160deg, rgba(255, 248, 240, 0.11), rgba(255, 117, 143, 0.09));
@@ -328,7 +325,7 @@
     .wish-box {
       line-height: 1.82;
       font-size: 1rem;
-      min-height: 220px;
+      min-height: 240px;
       white-space: pre-line;
       color: var(--cream);
     }
@@ -364,13 +361,11 @@
   <canvas id="fireworksCanvas" class="fx-layer"></canvas>
   <div id="snowLayer" class="fx-layer"></div>
 
-  <!-- Bầu trời + Ông già Noel bay ngang + Làng tuyết -->
   <div class="scenery" aria-hidden="true">
     <div class="shooting-star"></div>
 
     <div class="santa-track">
       <svg viewBox="0 0 240 80" width="240" height="80">
-        <!-- Tuần lộc -->
         <g fill="#c98a5b">
           <ellipse cx="195" cy="48" rx="16" ry="9" />
           <circle cx="212" cy="40" r="6" />
@@ -379,15 +374,11 @@
           <line x1="202" y1="55" x2="208" y2="68" stroke="#c98a5b" stroke-width="2.5" />
           <path d="M210,35 L205,23 M214,35 L220,24" stroke="#ffe599" stroke-width="2" />
         </g>
-        <!-- Dây cương -->
         <line x1="126" y1="45" x2="208" y2="41" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="3 2" />
-        <!-- Xe trượt tuyết -->
         <path d="M40,56 L124,56 Q136,56 140,44 L132,44 Q129,51 122,51 L46,51 Q38,51 35,42 L30,44 Q33,56 40,56 Z" fill="#ffd166" />
         <rect x="46" y="34" width="76" height="18" rx="5" fill="#e63946" />
-        <!-- Túi quà -->
         <circle cx="63" cy="33" r="12" fill="#c9184a" />
         <rect x="57" y="25" width="12" height="4" fill="#ffd166" />
-        <!-- Ông già Noel -->
         <circle cx="98" cy="27" r="7.5" fill="#ffd6ba" />
         <circle cx="96" cy="29" r="6" fill="#fff" opacity="0.65" />
         <path d="M90,23 Q98,11 112,21 L92,25 Z" fill="#e63946" />
@@ -399,12 +390,10 @@
     <svg class="horizon" viewBox="0 0 1200 140" preserveAspectRatio="none">
       <path d="M0,92 Q240,58 520,88 T1200,76 L1200,140 L0,140 Z" fill="#173252" />
       <path d="M0,108 Q360,82 760,106 T1200,98 L1200,140 L0,140 Z" fill="#e8f1f8" opacity="0.9" />
-      <!-- Những ngôi nhà nhỏ có đèn cửa sổ -->
       <rect x="140" y="74" width="38" height="28" rx="3" fill="#233d5e" />
       <polygon points="136,76 159,56 182,76" fill="#c9184a" />
       <rect x="150" y="82" width="7" height="7" fill="#ffd166" />
       <rect x="163" y="82" width="7" height="7" fill="#ffd166" />
-
       <rect x="970" y="68" width="44" height="32" rx="3" fill="#233d5e" />
       <polygon points="965,70 992,48 1019,70" fill="#1b7f4b" />
       <rect x="980" y="78" width="8" height="8" fill="#ffd166" />
@@ -415,8 +404,8 @@
   <main class="card">
     <section class="screen active" id="lockScreen">
       <div class="tag">Dành riêng cho Thu Thảo</div>
-      <h1>Mật khẩu 182025</h1>
-      <p class="sub">Nhập mật khẩu để mở lá thư Giáng sinh ấm áp này nhé.</p>
+      <h1>Mở khóa hộp quà</h1>
+      <p class="sub">Mật khẩu là ngày 2 đứa mình gặp nhau lần đầu.</p>
       <form class="auth-form" id="authForm">
         <input type="password" id="passwordInput" placeholder="Nhập mật khẩu..." autocomplete="off" required />
         <button type="submit">Mở khóa</button>
@@ -535,7 +524,7 @@
       <div class="letter-frame">
         <div class="letter-head">
           <span>Gửi: Thu Thảo</span>
-          <span>Đêm Giáng sinh • 182025</span>
+          <span>Từ: Hòa</span>
         </div>
         <div class="wish-box" id="wishBox"></div>
       </div>
@@ -553,11 +542,13 @@
   <script>
     const PASSCODE = "182025";
     const WISH_TEXT =
-      "Thu Thảo à,\n" +
-      "Giáng sinh năm nay, anh chỉ muốn dành thật nhiều sự biết ơn cho em — người đã chọn ở lại bên anh ngay cả vào những ngày anh tồi tệ, rối bời và chẳng còn chút nào đáng mến.\n" +
-      "Anh biết em không phải kiểu người giỏi dỗ dành hay nói những lời ngọt ngào cho qua chuyện, nhưng chính sự im lặng ở cạnh, không quay lưng khi anh buồn của em lại là điều giữ anh đứng vững nhiều nhất.\n" +
-      "Ngoài kia có thể lạnh, có thể nhiều thử thách, nhưng chỉ cần biết sau lưng vẫn có Thu Thảo, anh thấy mọi thứ đều nhẹ đi rất nhiều.\n" +
-      "Chúc em một mùa Giáng sinh thật bình yên, ngủ ngon và luôn được yêu thương đúng như cách em đã âm thầm thương anh. Mong rằng chúng mình sẽ đi cùng nhau thật xa, qua bao mùa đông nữa vẫn mãi bên nhau.";
+      "Gửi Thu Thảooooo,\n" +
+      "là Hòa đây ạ, lại một mùa giáng sinh mình đón cùng nhau òi nhị, không biết Thảo có vui hum nựa. Nhưng mà Hòa muốn nhân dịp này để cảm ơn và xin lỗi Thảo nhìu nhìu thứ lắm lunnnn.\n" +
+      "Hòa cảm ơn vì Thảo đã lun ở bên Hòa dù là Hòa tệ lắm, Hòa tự thấy tệ lun mòooo, nhưng mà Thảo lúc nào cũng ở đó chờ hết. Lúc Hòa buồn, lúc Hòa vui lúc nào cũng có Thảo bên cạnh.\n" +
+      "Tuy Thảo không giỏi dỗ dành nhưng mà lúc nào Hòa buồn Thảo cũng bên cạnh là Hòa yêu yêuuuu lắm gòi íii.\n" +
+      "Hòa xin lỗi Thảo vì nhiều lần làm Thảo buồn, nhiều lần biến mất tiuuuuu, rồi còn chuyện năm ngoái nựaaa ưdjhacawacnuawccnw.\n" +
+      "Nhưng mà dù sao giờ thì mình vẫn còn ngồi với nhau nìii. Nhân dịp giáng xinh Hòa chúc Thảo ngày càng xinhhh đẹp, hỏi thật là dỏiiiii nhunnn. Chúc tụi mình đón được nhiều cái giáng sinh với nhauuuu hơn nựa nhóooo.\n" +
+      "Love Youuu <3";
 
     const debugErr = document.getElementById("debugErr");
     window.addEventListener("error", (ev) => {
@@ -577,7 +568,6 @@
     const musicBtn = document.getElementById("musicBtn");
     const replayBtn = document.getElementById("replayBtn");
 
-    // Tuyết rơi
     const snowLayer = document.getElementById("snowLayer");
     const frag = document.createDocumentFragment();
     for (let i = 0; i < 32; i++) {
@@ -594,7 +584,6 @@
     }
     snowLayer.appendChild(frag);
 
-    // Pháo hoa Canvas tối ưu
     const canvas = document.getElementById("fireworksCanvas");
     const ctx = canvas.getContext("2d");
     const MAX_PARTICLES = 340;
@@ -706,7 +695,6 @@
       }
     });
 
-    // Nhạc Web Audio API
     let audioCtx = null;
     let musicTimer = null;
     let isPlaying = false;
@@ -776,7 +764,7 @@
       const step = () => {
         if (i < WISH_TEXT.length) {
           wishBox.textContent += WISH_TEXT[i++];
-          typingTimer = setTimeout(step, 24);
+          typingTimer = setTimeout(step, 22);
         }
       };
       step();
@@ -790,7 +778,7 @@
         giftScreen.classList.add("active");
         passwordInput.value = "";
       } else {
-        errorMsg.textContent = "Mật khẩu chưa đúng, thử lại nhé.";
+        errorMsg.textContent = "Chưa đúng rồi, thử lại theo gợi ý nhé.";
       }
     });
 
